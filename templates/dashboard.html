@@ -1,0 +1,184 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+    <title>Return Processing Dashboard</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            background: #f5f7fa;
+            padding: 20px
+        }
+
+        .header {
+            background: #fff;
+            padding: 20px;
+            border-radius: 8px;
+            margin-bottom: 20px;
+            box-shadow: 0 2px 4px rgba(0, 0, 0, .1)
+        }
+
+        h1 {
+            font-size: 24px;
+            color: #333;
+            margin-bottom: 10px
+        }
+
+        .summary {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 15px;
+            margin-bottom: 20px
+        }
+
+        .summary-card {
+            background: #fff;
+            padding: 20px;
+            border-radius: 8px;
+            box-shadow: 0 2px 4px rgba(0, 0, 0, .1);
+            text-align: center
+        }
+
+        .summary-value {
+            font-size: 32px;
+            font-weight: 700;
+            color: #667eea
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            background: #fff;
+            border-radius: 8px;
+            overflow: hidden;
+            box-shadow: 0 2px 4px rgba(0, 0, 0, .1);
+            margin-bottom: 20px
+        }
+
+        th {
+            background: #f9fafb;
+            padding: 12px;
+            text-align: left;
+            font-weight: 600;
+            color: #333;
+            border-bottom: 2px solid #e5e7eb
+        }
+
+        td {
+            padding: 12px;
+            border-bottom: 1px solid #e5e7eb;
+            font-size: 14px
+        }
+
+        .badge {
+            display: inline-block;
+            padding: 4px 10px;
+            border-radius: 12px;
+            font-size: 12px;
+            font-weight: 600
+        }
+
+        .status-approved {
+            background: #d1fae5;
+            color: #065f46
+        }
+
+        .status-rejected {
+            background: #fee2e2;
+            color: #991b1b
+        }
+
+        a {
+            color: #667eea;
+            text-decoration: none;
+            font-weight: 600
+        }
+
+        tr:hover {
+            background: #f9fafb
+        }
+    </style>
+</head>
+
+<body>
+    <div class="header">
+        <h1>🔄 Return/Refund Processing</h1>
+        <p>Automated return management system</p>
+    </div>
+
+    <div class="summary">
+        <div class="summary-card">
+            <div style="font-size:14px;color:#666;margin-bottom:5px">Total Orders</div>
+            <div class="summary-value">{{ orders|length }}</div>
+        </div>
+        <div class="summary-card">
+            <div style="font-size:14px;color:#666;margin-bottom:5px">Total Returns</div>
+            <div class="summary-value">{{ total_returns }}</div>
+        </div>
+        <div class="summary-card">
+            <div style="font-size:14px;color:#666;margin-bottom:5px">Return Rate</div>
+            <div class="summary-value">{{ "%.0f"|format((total_returns / orders|length * 100) if orders|length > 0 else
+                0) }}%</div>
+        </div>
+    </div>
+
+    <h2 style="margin-bottom:15px">Recent Orders</h2>
+    <table>
+        <thead>
+            <tr>
+                <th>Order ID</th>
+                <th>Product</th>
+                <th>Category</th>
+                <th>Price</th>
+                <th>Order Date</th>
+                <th>Action</th>
+            </tr>
+        </thead>
+        <tbody>
+            {% for order in orders[:10] %}
+            <tr>
+                <td>#{{ order.id }}</td>
+                <td>{{ order.product_name }}</td>
+                <td>{{ order.category }}</td>
+                <td>${{ "%.2f"|format(order.price) }}</td>
+                <td>{{ order.order_date[:10] }}</td>
+                <td><a href="/process/{{ order.id }}">Request Return →</a></td>
+            </tr>
+            {% endfor %}
+        </tbody>
+    </table>
+
+    <h2 style="margin-bottom:15px">Recent Returns</h2>
+    <table>
+        <thead>
+            <tr>
+                <th>Return ID</th>
+                <th>Product</th>
+                <th>Reason</th>
+                <th>Condition</th>
+                <th>Status</th>
+                <th>Refund</th>
+            </tr>
+        </thead>
+        <tbody>
+            {% for ret in returns %}
+            <tr>
+                <td>#{{ ret.id }}</td>
+                <td>{{ ret.product_name }}</td>
+                <td>{{ ret.reason }}</td>
+                <td>{{ ret.condition }}</td>
+                <td><span class="badge status-{{ ret.status.lower() }}">{{ ret.status }}</span></td>
+                <td>${{ "%.2f"|format(ret.refund_amount) }}</td>
+            </tr>
+            {% endfor %}
+        </tbody>
+    </table>
+</body>
+
+</html>

@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+    <title>Process Return - {{ order.product_name }}</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            background: #f5f7fa;
+            padding: 20px
+        }
+
+        .container {
+            max-width: 600px;
+            margin: 0 auto;
+            background: #fff;
+            padding: 30px;
+            border-radius: 8px;
+            box-shadow: 0 2px 4px rgba(0, 0, 0, .1)
+        }
+
+        h1 {
+            font-size: 24px;
+            color: #333;
+            margin-bottom: 20px
+        }
+
+        .order-info {
+            background: #f9fafb;
+            padding: 15px;
+            border-radius: 6px;
+            margin-bottom: 20px
+        }
+
+        label {
+            display: block;
+            margin-bottom: 8px;
+            font-weight: 600;
+            color: #333
+        }
+
+        select,
+        input {
+            width: 100%;
+            padding: 12px;
+            border: 1px solid #e5e7eb;
+            border-radius: 6px;
+            margin-bottom: 15px;
+            font-size: 14px
+        }
+
+        button {
+            width: 100%;
+            padding: 15px;
+            background: #667eea;
+            color: #fff;
+            border: none;
+            border-radius: 6px;
+            font-size: 16px;
+            font-weight: 600;
+            cursor: pointer
+        }
+
+        button:hover {
+            background: #5568d3
+        }
+
+        a {
+            color: #667eea;
+            text-decoration: none
+        }
+    </style>
+</head>
+
+<body>
+    <div class="container">
+        <h1>🔄 Request Return</h1>
+
+        <div class="order-info">
+            <strong>Order #{{ order.id }}</strong><br>
+            Product: {{ order.product_name }}<br>
+            Price: ${{ "%.2f"|format(order.price) }}<br>
+            Order Date: {{ order.order_date[:10] }}
+        </div>
+
+        <form method="POST" action="/submit_return">
+            <input type="hidden" name="order_id" value="{{ order.id }}">
+
+            <label>Return Reason *</label>
+            <select name="reason" required>
+                {% for reason in reasons %}
+                <option value="{{ reason }}">{{ reason }}</option>
+                {% endfor %}
+            </select>
+
+            <label>Product Condition *</label>
+            <select name="condition" required>
+                <option value="Unopened">Unopened</option>
+                <option value="New">New - Opened but unused</option>
+                <option value="Used">Used</option>
+                <option value="Damaged (Not by Customer)">Damaged (Not by Customer)</option>
+                <option value="Damaged by Customer">Damaged by Customer</option>
+            </select>
+
+            <button type="submit">Submit Return Request</button>
+        </form>
+
+        <div style="margin-top:20px;text-align:center">
+            <a href="/">← Back to Dashboard</a>
+        </div>
+    </div>
+</body>
+
+</html>
