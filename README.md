@@ -1,6 +1,7 @@
 # Retail Return/Refund Processing Agent
 
 ## Problem Statement
+
 **Automated Return Management**
 
 E-commerce returns are costly and time-consuming. Manual verification is slow. Fraudulent returns drain profits. Policy enforcement is inconsistent. Refund calculations are error-prone. Customer satisfaction suffers from delays.
